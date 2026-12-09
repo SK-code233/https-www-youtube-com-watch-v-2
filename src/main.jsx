@@ -15,7 +15,7 @@ import culturePhoto from "../imges/emmanuel-yeboah-okine-Ji7swF510oM-unsplash.jp
 import journalOnePhoto from "../imges/pexels-kh-ali-li-2787815.jpg";
 import journalTwoPhoto from "../imges/pexels-ana-kenk-2159501753-37539846.jpg";
 import journalThreePhoto from "../imges/emmanuel-yeboah-okine-pq66fmckyGE-unsplash.jpg";
-import travelFilm from "../imges/16520902_3840_2160_60fps.mp4";
+import travelFilm from "../imges/jerykoVideo.mp4";
 import { useForm, ValidationError } from "@formspree/react";
 
 const photos = {
@@ -796,7 +796,7 @@ function App() {
             </Reveal>
           </div>
         </section>
-        <VideoFeature src={travelFilm} poster={photos.hero} />
+        <VideoFeature autoPlay looped src={travelFilm} poster={photos.hero} />
         <section className="quote-section">
           <div className="quote-decoration" aria-hidden="true">
             “
