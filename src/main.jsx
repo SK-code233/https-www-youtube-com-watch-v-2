@@ -538,7 +538,7 @@ function App() {
               <span className="quote-avatar">A</span>
               <span>
                 <b>Enala & Nunala</b>
-                <small>GUESTS IN GHANA · PLACEHOLDER TESTIMONIAL</small>
+                <small>GUESTS IN GHANA · TESTIMONIAL</small>
               </span>
             </div>
           </Reveal>
