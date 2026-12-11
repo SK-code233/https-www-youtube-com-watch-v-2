@@ -23,7 +23,7 @@ export default function TripDetailsPage({ trip }) {
       </section>
       <div className="trip-product-layout">
         <article className="trip-product-story">
-          {trip.sampleOnly && <div className="sample-disclaimer"><strong>SAMPLE TRIP — COMING SOON</strong><p>{trip.bookingNote}</p></div>}
+          {trip.sampleOnly && <div className="sample-disclaimer"><strong>UPCOMING TRIP — COMING SOON</strong><p>{trip.bookingNote}</p></div>}
           <p className="eyebrow">THE EXPERIENCE</p>
           <h2>{trip.shortTitle}</h2>
           <p className="trip-overview">{trip.description}</p>
@@ -34,10 +34,10 @@ export default function TripDetailsPage({ trip }) {
           </div>
           {trip.status === "open" && <p className="capacity-note"><strong>Capacity listed: {trip.capacity} places.</strong> Remaining availability is checked by the organizer; this site does not show a live count.</p>}
           <DetailList title="Places of interest" items={trip.places} />
-          <DetailList title={trip.sampleOnly ? "Sample package highlights" : "Additional stops & experiences"} items={trip.additionalStops} />
+{/*           <DetailList title={trip.sampleOnly ? "Sample package highlights" : "Additional stops & experiences"} items={trip.additionalStops} /> */}
           {trip.additionalStopsNote && <p className="trip-small-note">{trip.additionalStopsNote}</p>}
-          <DetailList title={trip.sampleOnly ? "Sample inclusions" : "Your package includes"} items={trip.includes} />
-          <DetailList title="A few trip highlights" items={trip.highlights} />
+{/*           <DetailList title={trip.sampleOnly ? "Sample inclusions" : "Your package includes"} items={trip.includes} /> */}
+{/*           <DetailList title="A few trip highlights" items={trip.highlights} /> */}
           {trip.faqs?.length > 0 && <section className="trip-detail-block"><h2>Good to know</h2><div className="trip-faqs">{trip.faqs.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>}
           <div className="trip-contact-strip"><p>Questions before you register?</p><a href="tel:+233257971698">025 797 1698</a><a href="tel:+233208102266">020 810 2266</a><a href="https://wa.me/233257971698" target="_blank" rel="noreferrer">WhatsApp ↗</a></div>
         </article>
