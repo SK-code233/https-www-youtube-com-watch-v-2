@@ -1,7 +1,7 @@
 import capeCoastImage from "../../imges/ashraf-balogun-xIF_7gSvN8g-unsplash.jpg";
 import kakumImage from "../../imges/pexels-hashtag-melvin-1163687-5021646.jpg";
 import wliImage from "../../imges/emmanuel-yeboah-okine-RCAUud6Wcmo-unsplash.jpg";
-import afadjatoImage from "../../dist/assets/Afadjato.jpeg";
+import afadjatoImage from "../../imges/mount afadjato.jpeg";
 import shaiImage from "../../imges/pexels-thilina-alagiyawanna-3266092-20714511.jpg";
 import moleImage from "../../imges/pexels-ajae-6567674.jpg";
 import bosomtweImage from "../../imges/nathaniel-tetteh-0Rs7LP6x3-8-unsplash.jpg";
