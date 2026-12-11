@@ -2,11 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import VideoFeature from "./components/VideoFeature";
+import Wordmark from "./components/Wordmark";
+import TripCard from "./components/TripCard";
+import TripsCatalogPage from "./pages/TripsCatalogPage";
+import TripDetailsPage from "./pages/TripDetailsPage";
+import RegistrationPage from "./pages/RegistrationPage";
+import { trips, activeTrip } from "./data/trips";
 import heroPhoto from "../imges/ifeoluwa-b--CgUhaShACE-unsplash.jpg";
 import ghanaPhoto from "../imges/ashraf-balogun-xIF_7gSvN8g-unsplash.jpg";
-import moroccoPhoto from "../imges/creab-thepolymath-1TQbO0trc6c-unsplash.jpg";
-import peruPhoto from "../imges/pexels-twinkles_photos-414046518-35840420.jpg";
-import japanPhoto from "../imges/nathan-anderson-ZjOQmOOWmGs-unsplash.jpg";
 import guidePhoto from "../imges/sylvia-szekely-jv1hChnGHyE-unsplash.jpg";
 import foodPhoto from "../imges/gourmet-lenz-ni4X1aMR9EA-unsplash.jpg";
 import naturePhoto from "../imges/pexels-hashtag-melvin-1163687-5021646.jpg";
@@ -16,14 +19,10 @@ import journalOnePhoto from "../imges/pexels-kh-ali-li-2787815.jpg";
 import journalTwoPhoto from "../imges/pexels-ana-kenk-2159501753-37539846.jpg";
 import journalThreePhoto from "../imges/emmanuel-yeboah-okine-pq66fmckyGE-unsplash.jpg";
 import travelFilm from "../imges/jerykoVideo.mp4";
-import { useForm, ValidationError } from "@formspree/react";
 
 const photos = {
   hero: heroPhoto,
   ghana: ghanaPhoto,
-  morocco: moroccoPhoto,
-  peru: peruPhoto,
-  japan: japanPhoto,
   guide: guidePhoto,
   food: foodPhoto,
   nature: naturePhoto,
@@ -32,8 +31,7 @@ const photos = {
   journal1: journalOnePhoto,
   journal2: journalTwoPhoto,
   journal3: journalThreePhoto,
-  afadjato:
-    "https://visitghana.com/wp-content/uploads/2025/04/8723-mountain-afadja-afadjato.jpg",
+  afadjato: activeTrip.image,
 };
 
 const heroSlides = [
@@ -58,7 +56,7 @@ const heroSlides = [
     location: "MOUNT AFADJA · VOLTA REGION",
     image: photos.afadjato,
     alt: "Mount Afadja rising above Ghana’s Volta Region",
-    href: "#/trips/afadjato",
+    href: "#/trips/afadjato-one-day-adventure",
     cta: "Explore the upcoming trip",
   },
   {
@@ -70,7 +68,7 @@ const heroSlides = [
     location: "CAPE COAST · GHANA",
     image: photos.ghana,
     alt: "A sunny stretch of Ghana’s coastline",
-    href: "#/trips/cape-coast",
+    href: "#/trips/cape-coast-castles",
     cta: "Explore Cape Coast",
   },
 ];
@@ -86,25 +84,6 @@ function Arrow({ diagonal = false }) {
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-function Wordmark({ light = false, homeHref = "#top" }) {
-  return (
-    <a
-      href={homeHref}
-      aria-label="Jerryko Travel and Tour home"
-      className={`wordmark ${light ? "text-sand" : "text-forest"}`}
-    >
-      <span className="wordmark-icon">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-      <span>
-        Jerryko Travel <i>&</i> Tour<small>GO A LITTLE FURTHER</small>
-      </span>
-    </a>
   );
 }
 
@@ -140,6 +119,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const links = [
+    ["Trips & Tours", "#/trips"],
     ["Destinations", "#destinations"],
     ["Experiences", "#experiences"],
     ["About", "#about"],
@@ -190,75 +170,6 @@ function Header() {
   );
 }
 
-const trips = [
-  {
-    slug: "cape-coast",
-    category: "COAST & CULTURE",
-    place: "Cape Coast, Ghana",
-    days: "5 days · Small group",
-    title: "Salt air & stories",
-    img: photos.ghana,
-    desc: "Follow the coastline from fishing villages to the forest canopy.",
-    overview:
-      "A slower look at Ghana’s Atlantic edge, with time for coastal stories, local food and a little green beyond the shore.",
-    highlights: ["Coastal walks", "Local food & stories", "Forest time"],
-    date: "Dates on request",
-    bookingNote: "Tailor-made dates and pricing are confirmed before booking.",
-  },
-  {
-    slug: "afadjato",
-    category: "UPCOMING · GHANA",
-    place: "Mount Afadja (Afadjato), Ghana",
-    days: "Duration to be announced",
-    title: "Take the high path",
-    img: photos.afadjato,
-    desc: "A guided mountain day in Liati Wote, with the Volta hills opening around you.",
-    overview:
-      "Head to Liati Wote in the Volta Region for a guided climb on Mount Afadja, widely known as Afadjato. We’re shaping this upcoming outing with local hosts; dates, transport, group size and the final route will be confirmed before registration becomes a booking.",
-    highlights: [
-      "Guided Mount Afadja hike",
-      "Liati Wote community stop",
-      "Optional Tagbo Falls, subject to the final plan",
-    ],
-    date: "Upcoming · date to be announced",
-    bookingNote:
-      "Register your interest only. No payment is taken and no place is confirmed yet.",
-  },
-];
-
-function TripCard({ trip, index }) {
-  return (
-    <Reveal delay={index * 100}>
-      <a
-        href={`#/trips/${trip.slug}`}
-        className="trip-card group"
-        aria-label={`Explore ${trip.title} in ${trip.place}`}
-      >
-        <div className="trip-image-wrap">
-          <img
-            src={trip.img}
-            alt={`${trip.place} travel scene`}
-            loading="lazy"
-            className="trip-image"
-          />
-          <span className="trip-number">0{index + 1}</span>
-          <span className="trip-arrow">
-            <Arrow diagonal />
-          </span>
-          <div className="trip-hover-copy">
-            <p>{trip.desc}</p>
-          </div>
-        </div>
-        <div className="trip-meta">
-          <span>{trip.place}</span>
-          <span>{trip.days}</span>
-        </div>
-        <h3>{trip.title}</h3>
-      </a>
-    </Reveal>
-  );
-}
-
 function ExperienceCard({ title, number, img, color, note }) {
   return (
     <a href="#plan" className={`experience-card ${color}`}>
@@ -273,199 +184,20 @@ function ExperienceCard({ title, number, img, color, note }) {
   );
 }
 
-function TripRegistrationForm({ trip }) {
-  const [status, setStatus] = useState("");
-  const [sending, setSending] = useState(false);
-  
-  async function submitRegistration(event) {
-    event.preventDefault();
-    const endpoint = import.meta.env.VITE_REGISTRATION_ENDPOINT;
-    if (!endpoint) {
-      setStatus("Registrations are not connected yet. Please try again later.");
-      return;
-    }
-
-    setSending(true);
-    setStatus("");
-    const form = event.currentTarget;
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
-      });
-      if (!response.ok) throw new Error("Registration could not be sent.");
-      form.reset();
-      setStatus("Thanks — your interest has been sent to the trip organizer.");
-    } catch {
-      setStatus("We couldn't send that just now. Please try again later.");
-    } finally {
-      setSending(false);
-    }
-  }
-
-  return (
-    <form className="registration-form" onSubmit={submitRegistration}>
-      <input
-        type="hidden"
-        name="trip"
-        value={`${trip.title} — ${trip.place}`}
-      />
-      <input
-        type="hidden"
-        name="_subject"
-        value={`Trip interest: ${trip.title}`}
-      />
-      <label>
-        Your name
-        <input name="name" autoComplete="name" required maxLength={100} />
-      </label>
-      <label>
-        Contact
-        <input name="contact" autoComplete="contact" required maxLength={10} />
-      </label>
-      <label htmlFor="email">
-        Email for trip updates
-        <input
-          name="email"
-          type="email"
-          autoComplete="email"
-          required
-          maxLength={254}
-        />
-      </label>
-      <label>
-        Number of people
-        <select name="travelers" defaultValue="1">
-          <option value="1">1 traveler</option>
-          <option value="2">2 travelers</option>
-          <option value="3">3 travelers</option>
-          <option value="4">4 or more</option>
-        </select>
-      </label>
-      {/* <label className="guardian-consent">
-        <input
-          name="guardian_confirmation"
-          type="checkbox"
-          value="confirmed"
-          required
-        />
-        <span>
-          If the traveler is under 18, a parent or guardian is submitting this
-          form or has approved it.
-        </span>
-      </label> */}
-      <button className="button button-coral" type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Register interest"} <Arrow diagonal />
-      </button>
-      <p className="registration-note" aria-live="polite">
-        {status ||
-          "Interest only — no payment or booking confirmation is taken here."}
-      </p>
-      <p className="registration-privacy">
-        Share only the contact details needed for trip updates. The form sends
-        them to the organizer inbox configured for this site.
-      </p>
-    </form>
-  );
-}
-
-function TripProductPage({ trip }) {
-  return (
-    <main className="trip-product-page">
-      <header className="trip-product-header">
-        <a href="/#destinations" className="trip-back-link">
-          ← All journeys
-        </a>
-        <Wordmark homeHref="/#top" />
-      </header>
-      <section className="trip-product-hero">
-        <img src={trip.img} alt={`${trip.place} landscape`} />
-        <div className="trip-product-shade" />
-        <div className="trip-product-hero-copy">
-          <p className="eyebrow">{trip.category}</p>
-          <h1>{trip.title}</h1>
-          <p>{trip.place}</p>
-        </div>
-        <span className="trip-product-index">
-          JERRYKO JOURNEYS · {trip.days.toUpperCase()}
-        </span>
-      </section>
-      {/* <ContactForm /> */}
-      <div className="trip-product-layout">
-        <article className="trip-product-story">
-          <p className="eyebrow">THE JOURNEY</p>
-          <h2>
-            A little <em>closer.</em>
-          </h2>
-          <p className="trip-overview">{trip.overview}</p>
-          <div className="trip-facts">
-            <div>
-              <span>WHEN</span>
-              <b>{trip.date}</b>
-            </div>
-            <div>
-              <span>HOW LONG</span>
-              <b>{trip.days}</b>
-            </div>
-            <div>
-              <span>TRIP STYLE</span>
-              <b>{trip.category}</b>
-            </div>
-          </div>
-          <h3>Good things along the way</h3>
-          <ul className="trip-highlights">
-            {trip.highlights.map((highlight) => (
-              <li key={highlight}>
-                <span>✳</span>
-                {highlight}
-              </li>
-            ))}
-          </ul>
-          <div className="trip-planning-note">
-            <span className="eyebrow">A NOTE BEFORE YOU GO</span>
-            <p>{trip.bookingNote}</p>
-          </div>
-          <a href="/#destinations" className="text-link">
-            Explore more journeys <Arrow />
-          </a>
-        </article>
-        <aside className="trip-registration-card" id="registration">
-          <p className="eyebrow">MAKE IT A MAYBE</p>
-          <h2>
-            Keep me
-            <br />
-            <em>in the loop.</em>
-          </h2>
-          <p>
-            Register interest and the trip organizer can follow up with
-            confirmed details.
-          </p>
-          <TripRegistrationForm trip={trip} />
-        </aside>{" "}
-      </div>
-      <footer className="trip-product-footer">
-        <Wordmark light homeHref="/#top" />
-        <span>Good journeys start with a conversation.</span>
-        <a href="/#destinations">Back to the homepage ↑</a>
-      </footer>
-    </main>
-  );
-}
-
-function getTripSlugFromHash() {
-  const match = window.location.hash.match(/^#\/trips\/([^/]+)$/);
-  return match ? decodeURIComponent(match[1]) : "";
+function getRouteFromHash() {
+  const match = window.location.hash.match(/^#\/(trips|register)(?:\/([^/?#]+))?$/);
+  if (!match) return null;
+  return { page: match[1], slug: match[2] ? decodeURIComponent(match[2]) : "" };
 }
 
 function App() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [tripSlug, setTripSlug] = useState(getTripSlugFromHash);
+  const [route, setRoute] = useState(getRouteFromHash);
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
   useEffect(() => {
-    const updateRoute = () => setTripSlug(getTripSlugFromHash());
+    const updateRoute = () => setRoute(getRouteFromHash());
     window.addEventListener("hashchange", updateRoute);
     return () => window.removeEventListener("hashchange", updateRoute);
   }, []);
@@ -481,18 +213,14 @@ function App() {
     return () => window.clearInterval(timer);
   }, [activeHeroIndex, carouselPaused]);
 
-  if (tripSlug) {
-    const trip = trips.find((item) => item.slug === tripSlug);
-    return trip ? (
-      <TripProductPage trip={trip} />
-    ) : (
-      <main className="trip-not-found">
-        <h1>We couldn’t find that journey.</h1>
-        <a className="button button-dark" href="/#destinations">
-          Back to all trips
-        </a>
-      </main>
-    );
+  if (route?.page === "trips" && !route.slug) return <TripsCatalogPage />;
+  if (route?.page === "trips" && route.slug) {
+    const trip = trips.find((item) => item.slug === route.slug);
+    return trip ? <TripDetailsPage trip={trip} /> : <main className="trip-not-found"><h1>We couldn’t find that trip.</h1><a className="button button-dark" href="#/trips">Back to all trips</a></main>;
+  }
+  if (route?.page === "register") {
+    const trip = trips.find((item) => item.slug === route.slug);
+    return trip ? <RegistrationPage trip={trip} /> : <main className="trip-not-found"><h1>We couldn’t find that trip.</h1><a className="button button-dark" href="#/trips">Back to all trips</a></main>;
   }
 
   function submit(e) {
@@ -621,8 +349,9 @@ function App() {
               <em>More goosebumps.</em>
             </h2>
             <p className="intro-text">
-              We organize trips that bring you closer to nature, the people, and
-              everyday magic that makes a place unforgettable.
+              We create thoughtful trips across Ghana, bringing you closer to
+              its landscapes, people and everyday magic. West Africa may come
+              later as the right journeys take shape.
             </p>
             <a className="text-link" href="#about">
               A little about us <Arrow />
@@ -642,52 +371,50 @@ function App() {
             <Reveal>
               <p className="eyebrow">GO WHERE YOU FEEL</p>
               <h2>
-                Somewhere <em>good</em>
+                Ghana, a little <em>closer</em>
                 <br />
                 is calling.
               </h2>
             </Reveal>
             <Reveal delay={100}>
               <p className="heading-aside">
-                A few ways in. A thousand little moments to bring home.
+                Our trips are rooted in Ghana. Browse the upcoming Afadjato day and other ideas for future journeys.
               </p>
-              <a className="text-link" href="#plan">
-                See all journeys <Arrow />
+              <a className="text-link" href="#/trips">
+                See all trips & tours <Arrow />
               </a>
             </Reveal>
           </div>
-          <a href="#/trips/afadjato" className="upcoming-trip-banner">
-            <img
-              src={photos.afadjato}
-              alt="Mount Afadja rising above Ghana’s Volta Region"
-              loading="lazy"
-            />
-            <span className="upcoming-trip-shade" />
-            <span className="upcoming-trip-copy">
-              <span className="eyebrow">UP NEXT · DATE TO BE ANNOUNCED</span>
-              <strong>Take the high path.</strong>
-              <span>Mount Afadja · Liati Wote, Volta Region</span>
-              <span className="upcoming-trip-link">
-                Explore the trip <Arrow diagonal />
-              </span>
-            </span>
-            <span className="upcoming-trip-stamp">
-              UPCOMING
-              <br />
-              GHANA
-            </span>
-          </a>
+          <article className="home-feature-trip">
+            <a href={`#/trips/${activeTrip.slug}`} className="home-feature-image">
+              <img src={activeTrip.image} alt={activeTrip.imageAlt} loading="lazy" />
+              <span className="trip-status-badge trip-status-open">{activeTrip.statusLabel}</span>
+            </a>
+            <div className="home-feature-copy">
+              <p className="eyebrow">UP NEXT · VOLTA REGION</p>
+              <h3>{activeTrip.shortTitle}</h3>
+              <p>{activeTrip.description}</p>
+              <dl className="home-feature-facts">
+                <div><dt>DATE</dt><dd>{activeTrip.date}</dd></div>
+                <div><dt>DEPARTURE</dt><dd>{activeTrip.departure} · {activeTrip.departureTime}</dd></div>
+                <div><dt>PRICE</dt><dd>Single GH₵500 · Double GH₵900</dd></div>
+              </dl>
+              <p className="capacity-note">50 total places listed. Remaining availability is confirmed by the organizer.</p>
+              <div className="home-feature-actions">
+                <a className="button button-dark" href={`#/trips/${activeTrip.slug}`}>Trip details <Arrow diagonal /></a>
+                <a className="text-link" href={`#/register/${activeTrip.slug}`}>Request a place <Arrow /></a>
+              </div>
+            </div>
+          </article>
           <div className="trip-grid">
-            {trips
-              .filter((trip) => trip.slug !== "afadjato")
-              .map((trip, i) => (
-                <TripCard key={trip.title} trip={trip} index={i} />
-              ))}
+            {trips.filter((trip) => trip.sampleOnly).slice(0, 3).map((trip) => (
+              <TripCard key={trip.id} trip={trip} compact />
+            ))}
           </div>
           <div className="destination-foot">
-            <span>HANDPICKED, NEVER OFF THE SHELF</span>
-            <a href="#plan">
-              Tell us what you’re dreaming of <Arrow />
+            <span>· GHANA ONLY</span>
+            <a href="#/trips">
+              Explore every trip <Arrow />
             </a>
           </div>
         </section>
@@ -810,7 +537,7 @@ function App() {
             <div className="quote-by">
               <span className="quote-avatar">A</span>
               <span>
-                <b>Amara & Kojo</b>
+                <b>Enala & Nunala</b>
                 <small>GUESTS IN GHANA · PLACEHOLDER TESTIMONIAL</small>
               </span>
             </div>
@@ -819,7 +546,7 @@ function App() {
             <span>
               SMALL GROUPS
               <br />
-              <b>UP TO 10</b>
+              <b>THOUGHTFULLY PLANNED</b>
             </span>
             <span>
               LOCAL HOSTS
@@ -869,8 +596,8 @@ function App() {
               },
               {
                 img: photos.journal3,
-                tag: "CITY NOTES",
-                title: "London, before the city wakes up",
+                tag: "GHANA FIELD NOTES",
+                title: "A morning in Ghana’s green highlands",
                 time: "7 MIN READ",
               },
             ].map((story, i) => (
@@ -908,14 +635,12 @@ function App() {
           </h2>
           <p>Tell us what you love. We’ll help with the where, when and how.</p>
           <a
-            href="mailto:hello@example.com?subject=Let's%20plan%20a%20trip"
+            href="https://wa.me/233257971698"
             className="button button-coral"
           >
             Start a conversation <Arrow diagonal />
           </a>
-          <span className="placeholder-note">
-            Demo contact link · hello@example.com
-          </span>
+          <span className="placeholder-note">WhatsApp Jerryko · 025 797 1698</span>
         </section>
       </main>
       <footer className="footer">
@@ -931,6 +656,7 @@ function App() {
           <div className="footer-links">
             <div>
               <p className="eyebrow">FIND YOUR WAY</p>
+              <a href="#/trips">Trips &amp; Tours</a>
               <a href="#destinations">Destinations</a>
               <a href="#experiences">Experiences</a>
               <a href="#about">Our approach</a>
@@ -938,10 +664,10 @@ function App() {
             </div>
             <div>
               <p className="eyebrow">SAY HELLO</p>
-              <a href="mailto:hello@example.com">hello@example.com</a>
-              <a href="#plan">Instagram ↗</a>
-              <a href="#plan">Pinterest ↗</a>
-              <small>Contact details shown for demo purposes.</small>
+              <a href="tel:+233257971698">025 797 1698</a>
+              <a href="tel:+233208102266">020 810 2266</a>
+              <a href="https://wa.me/233257971698" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+              <small>Current trips are in Ghana. West Africa may follow later.</small>
             </div>
           </div>
           <div className="newsletter">
@@ -953,7 +679,7 @@ function App() {
             </p>
             <form onSubmit={submit}>
               <label className="sr-only" htmlFor="email">
-                Your email address
+                Your email Address
               </label>
               <input
                 id="email"

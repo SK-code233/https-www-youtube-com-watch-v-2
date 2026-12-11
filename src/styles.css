@@ -1454,3 +1454,59 @@ input:focus-visible {
 @media(max-width:900px){.trip-product-layout{grid-template-columns:minmax(0,1fr) 320px;gap:5vw;padding-left:5vw;padding-right:5vw}.trip-registration-card{padding:24px}}
 @media(max-width:700px){.upcoming-trip-banner,.upcoming-trip-copy{min-height:310px}.upcoming-trip-copy{padding:38px 7vw}.upcoming-trip-stamp{width:61px;height:61px;right:14px;top:14px;font-size:6px}.trip-product-header{height:70px;padding:0 6vw}.trip-product-header .wordmark{font-size:18px}.trip-product-header .wordmark small{font-size:6px}.trip-product-hero{min-height:470px;height:67svh}.trip-product-hero-copy{left:7vw;right:7vw;bottom:12%}.trip-product-hero-copy h1{font-size:clamp(58px,13vw,82px)}.trip-product-index{left:7vw;right:7vw;bottom:20px;font-size:7px}.trip-product-layout{grid-template-columns:1fr;gap:48px;padding:70px 7vw 80px}.trip-registration-card{position:static;padding:24px}.trip-facts{grid-template-columns:1fr;gap:15px}.trip-facts div{display:grid;grid-template-columns:100px 1fr;align-items:start}.trip-product-footer{flex-wrap:wrap;justify-content:space-between;padding:24px 7vw}.trip-product-footer>span{display:none}}
 @media(prefers-reduced-motion:reduce){.upcoming-trip-banner>img{transition:none}}
+
+/* Ghana trips catalog and homepage feature */
+.home-feature-trip{display:grid;grid-template-columns:1.08fr .92fr;margin:-8px 0 52px;background:#f1eee5;min-height:430px}
+.home-feature-image{position:relative;display:block;min-height:430px;overflow:hidden;background:#244c3d}
+.home-feature-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .8s ease}
+.home-feature-image:hover img{transform:scale(1.035)}
+.home-feature-image .trip-status-badge{position:absolute;top:18px;left:18px;max-width:calc(100% - 36px)}
+.home-feature-copy{padding:clamp(28px,5vw,64px);align-self:center}
+.home-feature-copy>.eyebrow{color:#d15c45}
+.home-feature-copy h3{font:500 clamp(38px,5vw,62px)/.98 'Playfair Display',serif;letter-spacing:-.05em;margin:12px 0 18px}
+.home-feature-copy>p:not(.eyebrow){font-size:13px;line-height:1.75;color:#617168}
+.home-feature-facts{display:grid;gap:12px;margin:26px 0 16px}
+.home-feature-facts div{display:grid;grid-template-columns:100px 1fr;gap:12px;border-top:1px solid #d6dbd2;padding-top:11px}
+.home-feature-facts dt,.home-feature-facts dd{margin:0;font-size:10px}.home-feature-facts dt{color:#77867c;letter-spacing:1px}.home-feature-facts dd{font-weight:650}
+.home-feature-copy .capacity-note{font-size:10px;margin:0}
+.home-feature-actions{display:flex;gap:20px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.trip-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.catalog-trip-card{background:#fff;min-width:0;box-shadow:0 8px 30px #193c310a;transition:transform .3s,box-shadow .3s}
+.catalog-trip-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #193c3118}
+.catalog-trip-image-link{height:270px;display:block;position:relative;overflow:hidden;background:#d4dfd1}
+.catalog-trip-image-link img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.catalog-trip-card:hover .catalog-trip-image-link img{transform:scale(1.04)}
+.trip-status-badge{display:inline-flex;align-items:center;background:#f2e9d8;color:#304238;padding:10px 13px;font-size:9px;line-height:1.3;letter-spacing:.04em;font-weight:700}
+.catalog-trip-image-link .trip-status-badge{position:absolute;left:14px;top:14px}
+.trip-status-open{background:#d5f0e7;color:#13543e}.trip-status-sample{background:#f5decf;color:#804029}
+.sample-image-label{position:absolute;right:12px;bottom:12px;padding:7px 9px;background:#18352ad9;color:white;font-size:8px;letter-spacing:1.2px}
+.catalog-trip-content{padding:22px 22px 20px}.catalog-trip-content>.eyebrow{font-size:9px;color:#728278;margin:0 0 9px}
+.catalog-trip-content h3{font:500 26px/1.1 'Playfair Display',serif;margin:0}.catalog-trip-content h3 a{color:inherit;text-decoration:none}
+.catalog-trip-description{min-height:58px;color:#68786e;font-size:11px;line-height:1.65}
+.catalog-trip-facts{display:flex;gap:24px;border-top:1px solid #e3e7df;padding-top:13px;margin:15px 0}
+.catalog-trip-facts div{display:grid;gap:5px}.catalog-trip-facts dt{font-size:8px;color:#849087;letter-spacing:1px}.catalog-trip-facts dd{margin:0;font-size:10px;font-weight:650}
+.sample-warning{background:#faf2e8;color:#70462e;font-size:9px;line-height:1.5;padding:10px;margin:10px 0}
+.catalog-trip-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.catalog-trip-actions .button{padding:13px 16px;font-size:9px}.catalog-trip-card-compact .catalog-trip-image-link{height:250px}.catalog-trip-card-compact .catalog-trip-description{min-height:0}
+.trip-coming-label{font-size:9px;color:#8b6d56;font-weight:700}
+.trips-catalog-page,.registration-page{min-height:100vh;background:#fbf9f4;color:#18352a}
+.trips-catalog-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;background:#f4f0e8;gap:18px}
+.trips-catalog-header>.button{font-size:9px;padding:14px 17px}.catalog-back-link,.trip-back-link{font-size:10px;color:#53675c;text-decoration:none}
+.trips-catalog-hero{padding:100px 10vw 85px;background:#173e35;color:#fff}.trips-catalog-hero .eyebrow{color:#80ddd1}
+.trips-catalog-hero h1{font:500 clamp(60px,10vw,124px)/.9 'Playfair Display',serif;letter-spacing:-.065em;margin:16px 0 22px}.trips-catalog-hero h1 em{color:#f07a5e}
+.trips-catalog-hero>p:last-child{max-width:620px;color:#d9e4dc;font-size:14px;line-height:1.8}
+.trips-catalog-content{padding:85px 8vw 90px}.trips-list-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.trips-list-heading h2{font:500 clamp(38px,5vw,58px)/1 'Playfair Display',serif;margin:0}.trips-list-heading .eyebrow{color:#728278}.trips-list-heading>span{font-size:10px;color:#7b887f}
+.trip-filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px;margin:0 0 30px}.trip-filters label,.booking-form>label{display:grid;gap:8px;font-size:10px;font-weight:650;color:#43584d}
+.trip-filters input,.trip-filters select,.booking-form input:not([type=checkbox]),.booking-form select,.booking-form textarea{width:100%;min-height:44px;border:1px solid #cfd8cf;background:#fff;padding:11px 12px;color:#18352a;font:inherit;font-size:12px;border-radius:0}
+.trip-filters :focus-visible,.booking-form :focus-visible{outline:3px solid #2bafa8;outline-offset:2px}
+.catalog-trip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.catalog-region-note{padding:42px 8vw;background:#e8efe8}.catalog-region-note .eyebrow{color:#6b8174}.catalog-region-note p{max-width:780px;font:500 clamp(26px,4vw,42px)/1.12 'Playfair Display',serif;margin:12px 0}
+.no-trip-results{padding:40px;background:#fff;color:#68786e}.trip-detail-status{position:absolute;top:22px;right:7vw;padding:10px 13px;font-size:9px;max-width:300px}
+.sample-disclaimer{padding:18px;background:#faf0e7;border-left:3px solid #dc7655;margin-bottom:30px}.sample-disclaimer strong{font-size:10px;letter-spacing:.08em}.sample-disclaimer p{font-size:12px;line-height:1.6;margin:8px 0 0}
+.trip-detail-block{margin-top:40px}.trip-detail-block h2{font-size:28px!important;margin-bottom:16px!important}.trip-detail-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}.trip-detail-list li{display:flex;gap:12px;font-size:12px;color:#52665b}.trip-detail-list li span{color:#e16d50}
+.trip-contact-strip{margin-top:40px;padding:20px;background:#eaf0e9;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.trip-contact-strip p{width:100%;margin:0;font-size:11px;font-weight:700}.trip-contact-strip a,.trip-contact-mini a{font-size:11px;font-weight:700;color:#1a5141}.trip-small-note,.capacity-note,.trip-booking-note{font-size:10px;line-height:1.6;color:#758279}.trip-contact-mini{display:grid;gap:8px;margin-top:24px;padding-top:18px;border-top:1px solid #dce2da}.trip-contact-mini span{font-size:8px;letter-spacing:1px;color:#79877e}
+.trip-not-found{min-height:70vh;display:grid;align-content:center;justify-items:start;gap:20px;padding:10vw}.trip-not-found h1{font:500 48px 'Playfair Display',serif}
+.registration-page-layout{max-width:1200px;margin:auto;padding:70px 7vw 90px;display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:start}.registration-trip-summary h1,.sample-registration-message h1{font:500 clamp(46px,6vw,72px)/.98 'Playfair Display',serif;letter-spacing:-.05em}.registration-trip-summary>p{font-size:13px;line-height:1.7;color:#66766c}.registration-summary-facts{display:grid;gap:11px;margin:28px 0 40px;color:#516459;font-size:11px}.registration-trip-summary h2,.registration-form-panel h2{font:500 34px 'Playfair Display',serif}.package-option{display:flex;justify-content:space-between;padding:17px;border:1px solid #d9dfd7;margin:9px 0;background:white}.package-option div{display:grid;gap:5px}.package-option small{font-size:10px;color:#77867c}.package-option strong{font-size:14px}.pending-payment-note{padding:16px;background:#f3eee3;font-size:11px;line-height:1.65;color:#5e695f}
+.registration-form-panel{padding:32px;background:#fff;box-shadow:0 12px 45px #193c3110}.registration-form-panel>.eyebrow{color:#718279}.booking-form{display:grid;gap:16px}.booking-form>label{font-size:11px}.booking-form textarea{resize:vertical}.booking-consent{display:flex!important;grid-template-columns:auto 1fr!important;align-items:start;gap:10px!important;font-size:10px!important;line-height:1.5}.booking-consent input{margin:2px 0 0;accent-color:#1e5542}.booking-total{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;padding:16px;background:#edf3ed}.booking-total span{font-size:11px}.booking-total strong{font-size:19px}.booking-total small{grid-column:1/-1;color:#738178;font-size:9px}.booking-submit{justify-content:center;border:0;cursor:pointer}.booking-submit:disabled{opacity:.65;cursor:wait}.booking-status{min-height:20px;margin:0;color:#245b42;font-size:11px;line-height:1.6}.booking-next-step{font-size:10px;color:#758279;line-height:1.6}.optional-label{font-weight:400;color:#7c8980}
+.sample-registration-message{max-width:720px;padding:100px 8vw}.sample-registration-message h1{margin:28px 0}.sample-registration-message p{color:#64736a;line-height:1.7;margin-bottom:25px}
+@media(max-width:900px){.trip-grid,.catalog-trip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-feature-trip{grid-template-columns:1fr}.home-feature-image{min-height:350px}.trip-filters{grid-template-columns:repeat(2,1fr)}.registration-page-layout{grid-template-columns:1fr;gap:42px}}
+@media(max-width:600px){.home-feature-image{min-height:280px}.home-feature-copy{padding:27px 22px}.home-feature-facts div{grid-template-columns:80px 1fr}.trip-grid,.catalog-trip-grid{grid-template-columns:1fr}.catalog-trip-image-link{height:250px}.trips-catalog-header{height:70px;padding:0 5vw}.trips-catalog-header>.button{font-size:8px;padding:12px}.trips-catalog-header .wordmark{display:none}.trips-catalog-hero{padding:72px 7vw}.trips-catalog-content{padding:58px 6vw}.trip-filters{grid-template-columns:1fr 1fr}.trips-list-heading{align-items:start;gap:10px}.registration-form-panel{padding:24px 18px}.registration-page-layout{padding:48px 6vw 65px}.trip-contact-strip{gap:13px}.trip-detail-status{top:12px;left:6vw;right:auto;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.home-feature-image img,.catalog-trip-image-link img,.catalog-trip-card{transition:none}}
