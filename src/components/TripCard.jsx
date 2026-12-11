@@ -19,7 +19,7 @@ export default function TripCard({ trip, compact = false }) {
           <div><dt>DATE</dt><dd>{trip.date}</dd></div>
           <div><dt>FROM</dt><dd>{trip.priceLabel}</dd></div>
         </dl>
-        {trip.sampleOnly && <p className="sample-warning">Sample details only. This trip is not currently offered.</p>}
+        {trip.sampleOnly && <p className="sample-warning">Upcoming trip . This trip is not currently offered.</p>}
         <div className="catalog-trip-actions">
           <a className="text-link" href={`#/trips/${trip.slug}`}>View details <span aria-hidden="true">↗</span></a>
           {canRegister
